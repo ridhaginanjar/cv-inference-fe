@@ -70,6 +70,63 @@ body {
     font-family: var(--font-sans);
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.service-loading {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100dvh;
+    place-items: center;
+    padding: var(--space-6);
+    color: var(--text-primary);
+}
+
+.service-loading__card {
+    width: min(100%, 460px);
+    padding: clamp(var(--space-6), 6vw, var(--space-12));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-align: center;
+}
+
+.service-loading__card h1 {
+    font-size: clamp(24px, 5vw, 30px);
+    margin-bottom: var(--space-4);
+}
+
+.service-loading__card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.service-loading__hint {
+    margin-top: var(--space-4);
+    font-size: 14px;
+}
+
+.service-loading__spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--space-6);
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: readiness-spin 1s linear infinite;
+}
+
+@keyframes readiness-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-loading__spinner {
+        animation: none;
+    }
+}
+
 header {
     display: flex;
     width: min(var(--container-width), calc(100% - 32px));
