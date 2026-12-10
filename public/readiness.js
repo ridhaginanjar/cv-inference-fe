@@ -1,6 +1,6 @@
 (() => {
     // This endpoint must return 200 only when the model can serve predictions.
-    const READINESS_URL = "http://localhost:8000/health/ready";
+    const READINESS_URL = "/health/ready";
     const POLL_INTERVAL_MS = 3000;
     const REQUEST_TIMEOUT_MS = 5000;
 
